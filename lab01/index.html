@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue Intro Lab</title>
+    <link rel="stylesheet" href="assets/styles.css"> <!-- 修正路径斜杠为正斜杠 -->
+</head>
+<body>
+    <div id="app">
+        <div class="nav-bar"></div>
+        <div class="cart">
+            <h3>Shopping Cart</h3>
+            <ul v-if="cart.length > 0">
+                <li v-for="productId in [...new Set(cart)]" :key="productId">
+                    Product ID: {{ productId }} - Quantity: {{ cart.filter(id => id === productId).length }}
+                </li>
+            </ul>
+            <p v-else>Your cart is empty</p>
+            <p>Total items: {{ cart.length }}</p>
+        </div>
+        <!-- 传递props并监听所有事件 -->
+        <product-display 
+            :premium="premium" 
+            :cart="cart"
+            @add-to-cart="updateCart"
+            @remove-from-cart="removeFromCart"
+        ></product-display>
+    </div>
+
+    <!-- 仅保留模块版Vue（避免冲突） -->
+    <script type="module" src="https://unpkg.com/vue@3/dist/vue.esm-browser.js"></script>
+    <!-- 按依赖顺序导入组件（被依赖的先导入） -->
+    <script type="module" src="./components/ProductDetails.js"></script>
+    <script type="module" src="./components/ReviewList.js"></script>
+    <script type="module" src="./components/ReviewForm.js"></script>
+    <script type="module" src="./components/ProductDisplay.js"></script>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
